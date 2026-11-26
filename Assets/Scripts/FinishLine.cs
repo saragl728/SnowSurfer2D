@@ -4,17 +4,19 @@ using UnityEngine.SceneManagement;
 public class NewMonoBehaviourScript : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    /* void Start()
+    void Start()
     {
-        
+        audioSource = GetComponent<AudioSource>();
     }
+    /*
+        // Update is called once per frame
+        void Update()
+        {
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    } */
+        } */
     [SerializeField] private ParticleSystem finisParticles;
+    [SerializeField] private AudioClip finishSound;
+    AudioSource audioSource;
 
     //para cuando se llegue a la línea de meta con la bandera
     void OnTriggerEnter2D(Collider2D other)
@@ -24,6 +26,9 @@ public class NewMonoBehaviourScript : MonoBehaviour
             //Debug.Log("!Has ganado un pin!");
             //efecto partículas
             finisParticles.Play();
+            //sonido de victoria
+            audioSource.PlayOneShot(finishSound);
+
             //espera 1,5 segundos para recargar la escena
             Invoke(nameof(RecargaEscena), 1.5f);
         }

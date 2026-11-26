@@ -11,15 +11,21 @@ public class PlayerControler : MonoBehaviour
     /// </summary>
     const float TORQUE_MAX = 500f;
 
+    #region SerializeFields
     [Header("Player Movement Settings")]
     [SerializeField] private float boostMulti = 20f;   //multiplicador de velocidad
     [SerializeField] private float baseSpd = 12f;   //velocidad base
+    [SerializeField] private float fuerzaSalto = 5f;   //para los saltos
     [Header("Score Manager")]
     [SerializeField] private ScoreManager scoreManager;
     [Header("Pause Menu")]
     [SerializeField] private GameObject pauseMenuPanel;
+    #endregion
 
+    #region VariablesOcultas
     InputAction moveAction;
+    InputAction jumpAction;
+    bool isGrounded = true;
     Vector2 moveValue;
     Rigidbody2D rb;
     SurfaceEffector2D surfaceEfector2d;
@@ -32,7 +38,9 @@ public class PlayerControler : MonoBehaviour
     /// dice si el juego está pausado o no
     /// </summary>
     private bool isPaused = false;
+    #endregion
 
+    #region Funciones
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -44,6 +52,7 @@ public class PlayerControler : MonoBehaviour
 
         //movimiento
         moveAction = InputSystem.actions.FindAction("Move");
+        jumpAction = InputSystem.actions.FindAction("Jump");
         rb = GetComponent<Rigidbody2D>();
         surfaceEfector2d = FindAnyObjectByType<SurfaceEffector2D>();
     }
@@ -60,6 +69,7 @@ public class PlayerControler : MonoBehaviour
         RotarJugador();
         ImpulsarJugador();
         CalculateFlips();
+        Saltar();
     }
 
     void TogglePause()
@@ -106,6 +116,18 @@ public class PlayerControler : MonoBehaviour
         }
     }
 
+    void Saltar()
+    {
+        if (isPaused || !isGrounded) return;
+        bool jumpPressed = jumpAction != null ? jumpAction.WasPressedThisFrame() : Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame;
+
+        if (jumpPressed)
+        {
+            rb.AddForce(Vector2.up * fuerzaSalto, ForceMode2D.Impulse);
+            isGrounded = false;
+        }
+    }
+
     void CalculateFlips()
     {
         float currentRotation = transform.rotation.eulerAngles.z;   //rotación actual
@@ -120,4 +142,5 @@ public class PlayerControler : MonoBehaviour
         previousRotation = currentRotation;
 
     }
+    #endregion
 }
