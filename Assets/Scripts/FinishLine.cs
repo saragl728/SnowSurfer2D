@@ -8,12 +8,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
     {
         audioSource = GetComponent<AudioSource>();
     }
-    /*
-        // Update is called once per frame
-        void Update()
-        {
 
-        } */
     [SerializeField] private ParticleSystem finisParticles;
     [SerializeField] private AudioClip finishSound;
     AudioSource audioSource;
@@ -29,9 +24,18 @@ public class NewMonoBehaviourScript : MonoBehaviour
             //sonido de victoria
             audioSource.PlayOneShot(finishSound);
 
-            //espera 1,5 segundos para recargar la escena
-            Invoke(nameof(RecargaEscena), 1.5f);
+            //espera 1,5 segundos para ir al siguiente nivel
+            Invoke(nameof(NextLevel), 1.5f);
         }
+    }
+
+    /// <summary>
+    /// Ve al siguiente nivel
+    /// </summary>
+    void NextLevel()
+    {
+        int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
+        SceneManager.LoadScene(currentSceneIndex + 1);
     }
 
     /// <summary>
