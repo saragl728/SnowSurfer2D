@@ -11,6 +11,11 @@ public class PlayerControler : MonoBehaviour
     /// </summary>
     const float TORQUE_MAX = 500f;
 
+    /// <summary>
+    /// para multiplicar la puntuación que se obtiene
+    /// </summary>
+    const int MULTIPLICA_SCORE = 100;
+
     #region SerializeFields
     [Header("Player Movement Settings")]
     [SerializeField] private float boostMulti = 20f;   //multiplicador de velocidad
@@ -33,6 +38,7 @@ public class PlayerControler : MonoBehaviour
     int contadorVueltas;
     float totalRotation;
     float previousRotation;
+    int record; //se usará para el record actual
 
     /// <summary>
     /// dice si el juego está pausado o no
@@ -49,6 +55,9 @@ public class PlayerControler : MonoBehaviour
         //pone el sprite del personaje seleccionado
         int selectedCharacter = PlayerPrefs.GetInt("SelectedCharacter", 0);
         transform.GetChild(0).GetChild(selectedCharacter).gameObject.SetActive(true);
+
+        //pone el record
+        record = PlayerPrefs.GetInt("HighScore", 0);
 
         //movimiento
         moveAction = InputSystem.actions.FindAction("Move");
@@ -108,7 +117,6 @@ public class PlayerControler : MonoBehaviour
         if (moveValue.y > 0)
         {
             surfaceEfector2d.speed = boostMulti;
-            //Debug.Log("!Arre!");
         }
         else
         {
@@ -128,6 +136,10 @@ public class PlayerControler : MonoBehaviour
         }
     }
 
+
+    /// <summary>
+    /// Método para las volteretas
+    /// </summary>
     void CalculateFlips()
     {
         float currentRotation = transform.rotation.eulerAngles.z;   //rotación actual
@@ -136,7 +148,12 @@ public class PlayerControler : MonoBehaviour
         {
             contadorVueltas++;
             totalRotation = 0;
-            //Debug.Log("Volteretas: " + contadorVueltas);
+            //actualización del record
+            if (contadorVueltas * MULTIPLICA_SCORE >= record)
+            {
+                record = contadorVueltas * 100;
+                PlayerPrefs.SetInt("HighScore", record * 100);
+            }
             scoreManager.UpdateScore(contadorVueltas * 100);    //actualizo la puntuación en función del nº de vueltas
         }
         previousRotation = currentRotation;

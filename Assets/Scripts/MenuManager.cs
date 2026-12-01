@@ -3,7 +3,6 @@ using UnityEngine.SceneManagement;
 
 public class MenuManager : MonoBehaviour
 {
-    //TODO: unir las funciones a los botones
     public void PlayGame()
     {
         SceneManager.LoadScene("Level1");   //va al 1º nivel
@@ -46,6 +45,14 @@ public class MenuManager : MonoBehaviour
         PlayerPrefs.SetInt("SelectedCharacter", characterIndex);
         //va al menú principal
         GoToMenu();
+    }
+
+    /// <summary>
+    /// Reinicia los records a 0
+    /// </summary>
+    public void BorrarRecords()
+    {
+        PlayerPrefs.SetInt("HighScore", 0);
     }
 
 }
