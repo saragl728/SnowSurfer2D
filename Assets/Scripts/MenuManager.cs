@@ -16,8 +16,7 @@ public class MenuManager : MonoBehaviour
 
     public void GoToControls()
     {
-        //TODO: hacer una escena de controles
-        //SceneManager.LoadScene("Controls");
+        SceneManager.LoadScene("Controles");
     }
 
     public void GoToCredits()

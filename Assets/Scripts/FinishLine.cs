@@ -18,7 +18,6 @@ public class NewMonoBehaviourScript : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            //Debug.Log("!Has ganado un pin!");
             //efecto partículas
             finisParticles.Play();
             //sonido de victoria

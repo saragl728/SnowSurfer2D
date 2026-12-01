@@ -5,7 +5,6 @@ public class ScoreManager : MonoBehaviour
 {
     [SerializeField] TextMeshProUGUI scoreText;
 
-
     /// <summary>
     /// Actualiza la visualización de la puntuación con la puntuación dada
     /// </summary>

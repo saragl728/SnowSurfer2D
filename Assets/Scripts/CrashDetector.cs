@@ -31,7 +31,7 @@ public class CrashDetector : MonoBehaviour
         //partículas
         muertiPartic.Play();
 
-        //sonido de victoria
+        //sonido de muerte
         audioSource.PlayOneShot(deadSound);
 
         //Debug.Log("Has palmado");
