@@ -151,10 +151,10 @@ public class PlayerControler : MonoBehaviour
             //actualización del record
             if (contadorVueltas * MULTIPLICA_SCORE >= record)
             {
-                record = contadorVueltas * 100;
-                PlayerPrefs.SetInt("HighScore", record * 100);
+                record = contadorVueltas * MULTIPLICA_SCORE;
+                PlayerPrefs.SetInt("HighScore", record);
             }
-            scoreManager.UpdateScore(contadorVueltas * 100);    //actualizo la puntuación en función del nº de vueltas
+            scoreManager.UpdateScore(contadorVueltas * MULTIPLICA_SCORE);    //actualizo la puntuación en función del nº de vueltas
         }
         previousRotation = currentRotation;
 
